@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora y Transformador de Texto</title>
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon+Cat.ico') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Calculadora y Transformador de Texto</h1>
+        <p>Selecciona una operación y completa los campos</p>
+    </header>
+
+    <main class="forms-grid">
+        <!-- Formulario Matemáticas -->
+        <section class="form-card">
+            <h3>Operaciones Matemáticas</h3>
+            <form action="/procesar" method="post">
+                <input type="number" name="a" placeholder="Número 1" step="any" required>
+                <input type="number" name="b" placeholder="Número 2" step="any" required>
+                <select name="accion" required>
+                    <option value="sumar">Sumar</option>
+                    <option value="restar">Restar</option>
+                    <option value="multiplicar">Multiplicar</option>
+                    <option value="dividir">Dividir</option>
+                    <option value="potencia">Potencia</option>
+                </select>
+                <button type="submit">Calcular</button>
+            </form>
+        </section>
+
+        <!-- Formulario Texto -->
+        <section class="form-card">
+            <h3>Transformaciones de Texto</h3>
+            <form action="/procesar" method="post">
+                <input type="text" name="texto" placeholder="Escribe algo" required>
+                <select name="accion" required>
+                    <option value="mayus">A MAYÚSCULAS</option>
+                    <option value="minus">a minúsculas</option>
+                    <option value="quitar">Quitar espacios</option>
+                    <option value="invertir">Invertir texto</option>
+                    <option value="contar">Contar palabras</option>
+                </select>
+                <button type="submit">Transformar</button>
+            </form>
+        </section>
+
+        <!-- Formulario Login -->
+        <section class="form-card">
+            <h3>Login</h3>
+            <form action="/procesar" method="post">
+                <input type="text" name="usuario" placeholder="Usuario" required>
+                <input type="password" name="password" placeholder="Contraseña" required>
+                <input type="hidden" name="accion" value="login">
+                <button type="submit">Iniciar Sesión</button>
+            </form>
+        </section>
+
+        <!-- Formulario Saludo -->
+        <section class="form-card">
+            <h3>Saludo Personalizado</h3>
+            <form action="/procesar" method="post">
+                <input type="text" name="nombre" placeholder="Tu nombre" required>
+                <input type="hidden" name="accion" value="saludo">
+                <button type="submit">Saludar</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 - Herramientas interactivas - Desarrollado con Flask <br>ANTHONY EDUARDO CURASMA CURO</p>
+    </footer>
+</body>
+</html>
